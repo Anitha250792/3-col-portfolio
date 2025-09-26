@@ -1,0 +1,104 @@
+/* Section background */
+.portfolio-section {
+  padding: 70px 0;
+  background: linear-gradient(135deg, #4f46e5, #3b82f6, #06b6d4);
+}
+
+/* Filter tabs */
+.filter-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-weight: 500;
+  background: #ffffff33;
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  background: #ffffff55;
+}
+.filter-btn.active {
+  background: #fff;
+  color: #3b82f6;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.4);
+}
+
+/* Fade-in effect */
+.portfolio-item {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.fade-in {
+  animation: fadeInUp 0.8s ease forwards;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card styling */
+.card {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: linear-gradient(135deg, #c2d766, #f472b6);
+  color: #fff;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Image hover */
+.card-img-wrapper {
+  overflow: hidden;
+  height: 200px;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px 16px 0 0;
+}
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.card-img-wrapper:hover .card-img-top {
+  transform: scale(1.1);
+  filter: brightness(0.85);
+}
+
+/* Typography */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.card-text {
+  font-size: 0.95rem;
+  flex-grow: 1;
+  margin-bottom: 12px;
+}
+
+/* Remove header styling */
+.portfolio-section h2 {
+  display: none; /* Hides the header */
+}
+
+/* Optional: Add colored border indicator per category */
+.portfolio-item[data-category="Web"] .card {
+  border-top: 5px solid #3b82f6; /* Blue */
+}
+.portfolio-item[data-category="Mobile"] .card {
+  border-top: 5px solid #10b981; /* Green */
+}
+.portfolio-item[data-category="Design"] .card {
+  border-top: 5px solid #f472b6; /* Pink */
+}
